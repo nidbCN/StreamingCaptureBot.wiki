@@ -100,3 +100,31 @@ Windows 下载地址 [Builds - CODEX FFMPEG @ gyan.dev](https://www.gyan.dev/ffm
 Linux pre-built 地址 [Releases · BtbN/FFmpeg-Builds](https://github.com/BtbN/FFmpeg-Builds/releases/)
 
 路径配置参考 [配置](https://github.com/nidbCN/CameraCaptureBot/wiki/%E5%8F%82%E8%80%83#streamoptionffmpeglibrariespath) 章节。
+
+# 编译
+
+## 二进制
+
+```bash
+dotnet publish "./CameraCaptureBot.Core/CameraCaptureBot.Core.csproj" \
+    -c $BUILD_CONFIGURATION \
+    --self-contained true \
+    --runtime linux-x64 \
+    -o /app/publish
+```
+
+## 容器镜像
+
+```bash
+docker build . -t camera-capture-bot:dev
+```
+
+### ffmpeg 镜像
+
+```bash
+sudo ./build_bot-base.sh
+``` 
+
+ffmpeg 编译参数： `./CameraCaptureBot.Base/scripts/pre-build.sh`
+
+编译环境镜像配置： `./CameraCaptureBot.Base/apt.sources.d/ubuntu.sources`
