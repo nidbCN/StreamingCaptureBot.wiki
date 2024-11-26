@@ -1,4 +1,4 @@
-# 部署
+# 开始使用
 
 ## 【推荐】使用docker compose / nerdctl compose
 
@@ -107,7 +107,7 @@ Linux pre-built 地址 [Releases · BtbN/FFmpeg-Builds](https://github.com/BtbN/
 
 ```bash
 dotnet publish "./CameraCaptureBot.Core/CameraCaptureBot.Core.csproj" \
-    -c $BUILD_CONFIGURATION \
+    -c Release \
     --self-contained true \
     --runtime linux-x64 \
     -o /app/publish
