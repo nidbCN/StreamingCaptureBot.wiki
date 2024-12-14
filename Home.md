@@ -10,15 +10,15 @@
 
 ### 首次启动
 
-假设已经创建目录 `camera-capture-bot`，并且下述所有操作都在该目录下进行。
+假设已经创建目录 `streaming-capture-bot`，并且下述所有操作都在该目录下进行。
 
-下载 [docker-compose.yaml](https://raw.githubusercontent.com/nidbCN/CameraCaptureBot/refs/heads/master/docker-compose.yaml)
+下载 [docker-compose.yaml](https://raw.githubusercontent.com/nidbCN/StreamingCaptureBot/refs/heads/master/docker-compose.yaml)
 
 创建文件 `appsettings.json`，填写以下内容：
 
 ```json
 {
-  "$schema": "https://raw.githubusercontent.com/nidbCN/CameraCaptureBot/refs/heads/master/CameraCaptureBot.Core/schema.json",
+  "$schema": "https://raw.githubusercontent.com/nidbCN/StreamingCaptureBot/refs/heads/master/StreamingCaptureBot.Core/schema.json",
   "Logging": {
     "LogLevel": {
       "Default": "Debug",
@@ -26,8 +26,7 @@
     }
   },
   "StreamOption": {
-    "Url": "<视频流地址>",
-    "CodecThreads": <CPU 线程数>
+    "Url": "<视频流地址>"
   },
   "BotOption": {
     "AdminAccounts": [<管理员 QQ 号>]
@@ -35,19 +34,19 @@
 }
 ```
 
-更多配置项见 [参考 · nidbCN/CameraCaptureBot Wiki](https://github.com/nidbCN/CameraCaptureBot/wiki/%E5%8F%82%E8%80%83#%E9%85%8D%E7%BD%AE)
+更多配置项见 [参考 · nidbCN/StreamingCaptureBot Wiki](https://github.com/nidbCN/StreamingCaptureBot/wiki/%E5%8F%82%E8%80%83#%E9%85%8D%E7%BD%AE)
 
 配置无误后，执行 `docker compose up -d && docker compose logs -f --no-log-prefix`。
 
 出现如下所示的消息时，点击链接在浏览器中打开，使用登录有机器人 QQ 号的手机 QQ 客户端扫码登录。
 ```
-info: CameraCaptureBot.Core.BotHost[0]
+info: StreamingCaptureBot.Core.BotHost[0]
       Open link `https://util-functions.azurewebsites.net/api/QrCode?content=xxxx` and scan the QRCode to login.
 ```
 
 出现如下所示的消息时代表登录成功，此时可以按 `Ctrl-C` 退出或关闭终端，关闭后 bot 仍由 docker compose 运行。
 ``` 
-info: CameraCaptureBot.Core.BotHost[0]
+info: StreamingCaptureBot.Core.BotHost[0]
       Login Success! Bot 12345678 online.
 ```
 
@@ -62,9 +61,9 @@ info: CameraCaptureBot.Core.BotHost[0]
 关注日志输出，出现如下所示的消息时代表需要完成验证码，在浏览器中打开链接。
 
 ```
-16:48:29 warn: CameraCaptureBot.Core.BotHost[0]
+16:48:29 warn: StreamingCaptureBot.Core.BotHost[0]
       Need user finish captcha, url: https://ti.qq.com/safe/tools/captcha/sms-verify-login?aid=2086582797&login_appid=1600001615&sid=7186212936346864477&uin=3790529334
-16:48:29 info: CameraCaptureBot.Core.BotHost[0]
+16:48:29 info: StreamingCaptureBot.Core.BotHost[0]
       Open the link and dev-tools in browser, finish captcha, copy the response of `cap_union_new_verify` and paste response json to stdin.
 ```
 
@@ -106,7 +105,7 @@ Linux pre-built 地址 [Releases · BtbN/FFmpeg-Builds](https://github.com/BtbN/
 ## 二进制
 
 ```bash
-dotnet publish "./CameraCaptureBot.Core/CameraCaptureBot.Core.csproj" \
+dotnet publish "./StreamingCaptureBot.Core/StreamingCaptureBot.Core.csproj" \
     -c Release \
     --self-contained true \
     --runtime linux-x64 \
@@ -116,7 +115,7 @@ dotnet publish "./CameraCaptureBot.Core/CameraCaptureBot.Core.csproj" \
 ## 容器镜像
 
 ```bash
-docker build . -t camera-capture-bot:dev
+docker build . -t streaming-capture-bot:dev
 ```
 
 ### ffmpeg 镜像
@@ -125,6 +124,6 @@ docker build . -t camera-capture-bot:dev
 sudo ./build_bot-base.sh
 ``` 
 
-ffmpeg 编译参数： `./CameraCaptureBot.Base/scripts/pre-build.sh`
+ffmpeg 编译参数： `./StreamingCaptureBot.Base/scripts/pre-build.sh`
 
-编译环境镜像配置： `./CameraCaptureBot.Base/apt.sources.d/ubuntu.sources`
+编译环境镜像配置： `./StreamingCaptureBot.Base/apt.sources.d/ubuntu.sources`
